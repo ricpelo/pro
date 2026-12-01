@@ -1011,7 +1011,7 @@ Una función puede llamar a otra.
   posicionales o por palabras clave:
 
   ```python
-  def imprimir_potencia(/, base, *, exponente=2):
+  def imprimir_potencia(base, /, *, exponente=2):
       print(base ** exponente)
   ```
 
@@ -1043,7 +1043,33 @@ Una función puede llamar a otra.
   | !PYTHON(g(a, b, /, c))                             | `a, b` sólo posicionales, `c` posicional o por palabra clave.                   |
   | !PYTHON(g(a, !POR, b))                             | `a` posicional, `b` sólo por palabra clave.                                     |
   | !PYTHON(g(a, /, b, !POR, c))                       | `a` posicional, `b` posicional o por palabra clave, `c` sólo por palabra clave. |
-  | !PYTHON(g(!POR{}args, b, c))                       | Número variable de argumentos posicionales, `b` y `c` sólo por palabras clave (el `*` de «!PYTHON(!POR{}args)» actúa como el `*` de los ejemplos anteriores). |
+
+- Siempre debe haber al menos un parámetro antes de `/` y un parámetro después
+  de `*`.
+
+!UNUN(Funciones variádicas)
+
+- Las funciones variádicas son aquellas que aceptan un número variable de argumentos.
+
+  ```python
+  g(*args, b, c)
+  ```
+
+  - `args` recibe un número variable de argumentos posicionales en forma de
+    tupla.
+  - `b` y `c` sólo por palabras clave, ya que el `*` de `args` actúa como los
+    `*` anteriores pero a partir del siguiente parámetro.
+
+  ```python
+  g(p, *args, b, c)
+  ```
+
+  - `p` es posicional.
+  - `args` recibe un número variable de argumentos posicionales en forma de
+    tupla.
+  - `b` y `c` sólo por palabras clave.
+
+- Recordar que sólo puede haber como máximo un `*` y una `/`.
 
 ## La sentencia !PYTHON(return)
 
