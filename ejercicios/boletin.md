@@ -120,7 +120,7 @@ La mayoría de los problemas siguientes se pueden realizar de dos formas:
    versiones del programa:
 
    - Importando la función _raíz cuadrada_ del módulo correspondiente.
-   - Importante el propio módulo.
+   - Importando el propio módulo.
 
 #. La FILA (Federación Internacional de Lanzamiento de Algoritmo) realiza una
    competición donde cada participante escribe un algoritmo en un papel y lo
@@ -456,7 +456,7 @@ La mayoría de los problemas siguientes se pueden realizar de dos formas:
    !ESPEC
    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
    !PRE(longitud \geq 0 \land fin \geq 2)
-   !SIGNAT(\texttt{rellena\_pares(!VAR(longitud):\,int,\;!VAR(fin):\,int)\;->\;List[int]})
+   !SIGNAT(\texttt{rellena\_pares(!VAR(longitud):\,int,\;!VAR(fin):\,int)\;->\;list[int]})
    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  
    que crea y devuelve una lista ordenada de la longitud especificada, rellena
@@ -467,7 +467,7 @@ La mayoría de los problemas siguientes se pueden realizar de dos formas:
    !ESPEC
    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
    !PRE(\texttt{True})
-   !SIGNAT(\texttt{buscar(!VAR(lista):\,List[int],\;!VAR(clave):\,int)\;->\;int})
+   !SIGNAT(\texttt{buscar(!VAR(lista):\,list[int],\;!VAR(clave):\,int)\;->\;int})
    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
    que busca de forma secuencial el valor $clave$ en la lista $lista$. En caso
@@ -491,7 +491,7 @@ La mayoría de los problemas siguientes se pueden realizar de dos formas:
    !ESPEC
    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
    !PRE(\texttt{True})
-   !SIGNAT(\texttt{eliminar\_mayores(!VAR(lista):\,List[int],\;!VAR(valor):\,int)\;->\;List[int]})
+   !SIGNAT(\texttt{eliminar\_mayores(!VAR(lista):\,list[int],\;!VAR(valor):\,int)\;->\;list[int]})
    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
    que crea y devuelve una copia de la lista $lista$ donde se han eliminado
@@ -528,7 +528,7 @@ La mayoría de los problemas siguientes se pueden realizar de dos formas:
    !ESPEC
    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
    !PRE(\texttt{True})
-   !SIGNAT(\texttt{buscar\_todos(!VAR(lista):\,List[int],\;!VAR(clave):\,int)\;->\;List[int]})
+   !SIGNAT(\texttt{buscar\_todos(!VAR(lista):\,list[int],\;!VAR(clave):\,int)\;->\;list[int]})
    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
    que crea y devuelve una lista con todos los índices de los elementos donde
@@ -568,7 +568,7 @@ La mayoría de los problemas siguientes se pueden realizar de dos formas:
    !ESPEC
    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
    !PRE(\texttt{True})
-   !SIGNAT(\texttt{suma(!VAR(lista):\,List[int],\;!VAR(num\_elem):\,int)\;->\;List[int]})
+   !SIGNAT(\texttt{suma(!VAR(lista):\,list[int],\;!VAR(num\_elem):\,int)\;->\;list[int]})
    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
    que crea y devuelve una lista con las sumas de los $num\_elem$ elementos
@@ -744,7 +744,7 @@ La mayoría de los problemas siguientes se pueden realizar de dos formas:
    !ESPEC
    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
    !PRE(\texttt{True})
-   !SIGNAT(\texttt{lee\_enteros(!VAR(texto):\,str)\;->\;List[int]})
+   !SIGNAT(\texttt{lee\_enteros(!VAR(texto):\,str)\;->\;list[int]})
    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
    a la que se le pasa una cadena y devuelve una lista con todos los enteros
@@ -1077,7 +1077,7 @@ desvelar la solución.)
    a. `l.size`.
    b. `len(l)`.
    c. `l.len`.
-   d. `List.size(l)`.
+   d. `list.size(l)`.
 
    !SOL(b).
 
