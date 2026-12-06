@@ -401,7 +401,8 @@ author:
     siguiente signatura:
 
     ```python
-    sumar_polinomios(p1: list[tuple[int, int]], p2: list[tuple[int, int]]) -> list[tuple[int, int]]
+    sumar_polinomios(p1: list[tuple[int, int]], p2: list[tuple[int, int]]) ->
+        list[tuple[int, int]]
     ```
 
     que reciba dos polinomios representados como listas de tuplas
