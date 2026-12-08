@@ -18,6 +18,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -118,6 +124,26 @@
     }
     div.csl-indent {
       margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
     }  </style>
   <link rel="stylesheet" href="./reveal.js/dist/theme/solarized.css" id="theme">
   <link rel="stylesheet" href="custom.css"/>
@@ -688,37 +714,37 @@ booleano.</p></li>
 </colgroup>
 <thead>
 <tr>
-<th>Tipo</th>
-<th>Tipos de los parámetros</th>
-<th>Tipo de retorno</th>
+<th><p>Tipo</p></th>
+<th><p>Tipos de los parámetros</p></th>
+<th><p>Tipo de retorno</p></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code
-class="sourceCode python">Callable[[<span class="bu">str</span>, <span class="bu">int</span>], <span class="bu">bool</span>]</code></td>
+<td><p><code
+class="sourceCode python">Callable[[<span class="bu">str</span>, <span class="bu">int</span>], <span class="bu">bool</span>]</code></p></td>
 <td><ol type="1">
 <li><code
 class="sourceCode python"><span class="bu">str</span></code></li>
 <li><code
 class="sourceCode python"><span class="bu">int</span></code></li>
 </ol></td>
-<td><code
-class="sourceCode python"><span class="bu">bool</span></code></td>
+<td><p><code
+class="sourceCode python"><span class="bu">bool</span></code></p></td>
 </tr>
 <tr>
-<td><code
-class="sourceCode python">Callable[[<span class="bu">str</span>], <span class="bu">float</span>]</code></td>
+<td><p><code
+class="sourceCode python">Callable[[<span class="bu">str</span>], <span class="bu">float</span>]</code></p></td>
 <td><ol type="1">
 <li><code
 class="sourceCode python"><span class="bu">str</span></code></li>
 </ol></td>
-<td><code
-class="sourceCode python"><span class="bu">float</span></code></td>
+<td><p><code
+class="sourceCode python"><span class="bu">float</span></code></p></td>
 </tr>
 <tr>
-<td><code
-class="sourceCode python">Callable[[<span class="bu">int</span>, <span class="bu">int</span>, <span class="bu">str</span>], <span class="bu">str</span>]</code></td>
+<td><p><code
+class="sourceCode python">Callable[[<span class="bu">int</span>, <span class="bu">int</span>, <span class="bu">str</span>], <span class="bu">str</span>]</code></p></td>
 <td><ol type="1">
 <li><code
 class="sourceCode python"><span class="bu">int</span></code></li>
@@ -727,8 +753,8 @@ class="sourceCode python"><span class="bu">int</span></code></li>
 <li><code
 class="sourceCode python"><span class="bu">str</span></code></li>
 </ol></td>
-<td><code
-class="sourceCode python"><span class="bu">str</span></code></td>
+<td><p><code
+class="sourceCode python"><span class="bu">str</span></code></p></td>
 </tr>
 </tbody>
 </table></li>
@@ -743,20 +769,20 @@ data-number="2">
 Abstracciones funcionales</h1>
 
 </section>
-<section id="encapsulación-y-cajas-negras"
-class="title-slide slide level2" data-number="2.1">
+<section id="encapsulación" class="title-slide slide level2"
+data-number="2.1">
 <h2 data-number="2.1"><span class="header-section-number">2.1</span>
-Encapsulación y cajas negras</h2>
+Encapsulación</h2>
 <ul>
 <li><p><strong>Encapsular</strong> es encerrar varios elementos juntos
 dentro una <strong><em>cápsula</em></strong> que se puede manipular como
 una sola unidad, de forma que parte de lo que hay dentro queda visible y
-accesible desde el exterior, mientras que el resto queda oculto e
-inaccesible en el interior.</p></li>
+accesible desde el exterior, mientras que el resto queda inaccesible en
+el interior.</p></li>
 <li><p>La <strong>encapsulación</strong> es el mecanismo que
 proporcionan los lenguajes de programación para que el programador pueda
 encapsular elementos de un programa, y puede verse al mismo tiempo como
-un mecanismo de <em>agrupamiento</em> y como un mecanismo de de
+un mecanismo de <em>agrupamiento</em> y un mecanismo de
 <em>protección</em>.</p></li>
 <li><p>La <em>membrana</em> de la cápsula separa el exterior del
 interior de la misma, y es una membrana <em>permeable</em> porque
@@ -775,7 +801,7 @@ también los puntos de entrada y salida de señales y datos antes
 mencionados.</p></li>
 <li><p>En general, la <strong>interfaz</strong> de una cápsula es todo
 aquello que nos permite interactuar con la cápsula desde el exterior de
-la misma y, en sentido contrario, también representa la forma que tiene
+la misma y, en sentido contrario, también representa la manera que tiene
 la cápsula de mandar señales o datos al exterior.</p></li>
 <li><p>La cápsula tiene un espacio de nombres local que guarda las
 ligaduras que van dentro de la cápsula y que previenen el <em>name
@@ -803,56 +829,29 @@ entradas y salidas, sin necesidad (ni posibilidad) de saber lo que hay
 dentro.</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.1.0.0.3">
 
+<section id="abstracción" class="title-slide slide level2"
+data-number="2.2">
+<h2 data-number="2.2"><span class="header-section-number">2.2</span>
+Abstracción</h2>
 <ul>
 <li><p><strong>Abstraer</strong> es quedarse con la idea esencial de
 aquello que se está estudiando. El producto resultante de ese proceso se
 llama <strong><em>abstracción</em></strong>.</p></li>
 <li><p>Por tanto, la <strong>abstracción</strong> es, al mismo tiempo,
-una acción y un producto:</p>
+un proceso y un producto:</p>
 <ul>
-<li><p>Como <strong><em>acción</em></strong>, es el proceso mental que
+<li><p>Como <strong><em>proceso</em></strong>, es el acto mental que
 consiste en centrarse en lo que es importante y esencial en un
 determinado momento e ignorar los detalles que en ese momento no
 resultan importantes.</p></li>
-<li><p>Como <strong><em>producto</em></strong>, es una cápsula que
-contiene un mecanismo más o menos complejo y a la que se le da un
-nombre. De esta forma, podemos referirnos a todo el mecanismo
-simplemente usando ese nombre sin tener que conocer su composición
-interna ni sus detalles internos de funcionamiento.</p></li>
+<li><p>Como <strong><em>producto</em></strong>, es todo aquello que se
+puede manipular sabiendo <em>qué</em> hace sin tener que saber
+<em>cómo</em> lo hace.</p></li>
 </ul></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.1.0.0.4">
-
-<ul>
-<li><p>Por tanto, para usar la abstracción nos bastará con conocer su
-<em>nombre</em> y saber <em>qué hace</em>, sin necesidad de saber
-<em>cómo lo hace</em> ni qué elementos la forman
-<em>internamente</em>.</p></li>
-<li><p>En consecuencia, las abstracciones están <em>encapsuladas</em>,
-pero no de cualquier manera, sino de forma que:</p>
-<ul>
-<li><p>lo que queda visible desde el exterior de la cápsula es <em>qué
-hace la abstracción</em>, y</p></li>
-<li><p>lo que se oculta en el interior es <em>cómo lo
-hace</em>.</p></li>
-</ul></li>
-</ul>
-<div class="caja">
-<ul>
-<li><p>Eso quiere decir que <strong>las abstracciones se pueden
-representar como <em>cajas negras</em></strong> o, dicho de otra manera,
-que <strong>las cajas negras son una forma de representar
-abstracciones</strong>.</p></li>
-<li><p>Esas abstracciones se denominan <strong>abstracciones de caja
-negra</strong> (<em>black box abstractions</em>), y son las que
-trabajaremos en este curso.</p></li>
-</ul>
-</div>
-</section>
-<section class="slide level5" data-number="2.1.0.0.5">
+<section class="slide level5" data-number="2.2.0.0.1">
 
 <ul>
 <li><p>Creamos abstracciones para:</p>
@@ -865,10 +864,49 @@ repiten.</p></li>
 </ul></li>
 </ul>
 </section>
+<section id="abstracción-de-caja-negra" class="title-slide slide level3"
+data-number="2.2.1">
+<h3 data-number="2.2.1"><span class="header-section-number">2.2.1</span>
+Abstracción de caja negra</h3>
+<ul>
+<li><p>Podemos crear una abstracción de la siguiente forma:</p>
+<ol>
+<li><p>Creamos una cápsula que:</p>
+<ul>
+<li><p><em>exponga</em> al exterior justamente aquello que es necesario
+conocer para poder usarla (el <strong><em>qué</em></strong>
+hace).</p></li>
+<li><p><em>impida el acceso</em> de todos los demás detalles internos de
+funcionamiento (el <strong><em>cómo</em></strong> lo hace).</p></li>
+</ul></li>
+<li><p>Le damos un nombre a esa cápsula. De esta forma, podremos
+referirnos a todo el mecanismo simplemente usando ese nombre sin tener
+que conocer su composición interna ni sus detalles internos de
+funcionamiento.</p></li>
+</ol></li>
+<li><p>De esta forma, para usar la abstracción nos bastará con conocer
+su <em>nombre</em> y saber <em>qué hace</em>, sin necesidad de saber
+<em>cómo lo hace</em> ni qué elementos la forman
+<em>internamente</em>.</p></li>
+</ul>
+</section>
+<section class="slide level5" data-number="2.2.1.0.1">
+
+<div class="caja">
+<p>Esas abstracciones se denominan <strong>abstracciones de caja
+negra</strong> (<em>black box abstractions</em>), y son las que
+trabajaremos en este curso.</p>
+</div>
+<ul>
+<li>Existe otro tipo de abstracción denominada <strong>abstracción
+metalingüística</strong>, que no estudiaremos aquí.</li>
+</ul>
+</section>
+
 
 <section id="las-funciones-como-abstracciones"
-class="title-slide slide level2" data-number="2.2">
-<h2 data-number="2.2"><span class="header-section-number">2.2</span> Las
+class="title-slide slide level2" data-number="2.3">
+<h2 data-number="2.3"><span class="header-section-number">2.3</span> Las
 funciones como abstracciones</h2>
 <ul>
 <li><p>Recordemos la definición de la función <code
@@ -878,8 +916,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb26-1"><a h
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>area <span class="op">=</span> <span class="kw">lambda</span> r: <span class="fl">3.1416</span> <span class="op">*</span> cuadrado(r)</span></code></pre></div></li>
 <li><p>Aunque es muy sencilla, la función <code
 class="sourceCode python">area</code> ejemplifica la propiedad más
-potente de las funciones definidas por el programador: la
-<strong>abstracción</strong>.</p></li>
+potente de las funciones: la <strong>abstracción</strong>.</p></li>
 <li><p>La función <code class="sourceCode python">area</code> está
 definida sobre la función <code
 class="sourceCode python">cuadrado</code>, pero sólo necesita saber de
@@ -898,7 +935,7 @@ class="sourceCode python">area</code>, para considerarlos más tarde si
 hiciera falta.</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.2.0.0.1">
+<section class="slide level5" data-number="2.3.0.0.1">
 
 <ul>
 <li><p>De hecho, por lo que respecta a <code
@@ -923,8 +960,8 @@ detalles.</p></li>
 </ul>
 </section>
 <section id="control-de-la-complejidad" class="title-slide slide level3"
-data-number="2.2.1">
-<h3 data-number="2.2.1"><span class="header-section-number">2.2.1</span>
+data-number="2.3.1">
+<h3 data-number="2.3.1"><span class="header-section-number">2.3.1</span>
 Control de la complejidad</h3>
 <ul>
 <li><p><strong>La abstracción es el principal mecanismo de control de la
@@ -938,7 +975,7 @@ son abstracciones</strong> porque nos permiten usarlas sin tener que
 conocer los detalles internos del procesamiento que realizan.</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.2.1.0.1">
+<section class="slide level5" data-number="2.3.1.0.1">
 
 <ul>
 <li><p>Por ejemplo, si queremos usar la función <code
@@ -954,7 +991,7 @@ calcula el cubo de un número, sin necesidad de saber qué operaciones
 concretas realiza para obtener el resultado.</p></li>
 <li><p>Los detalles de implementación quedan ocultos y por eso también
 decimos que <code class="sourceCode python">cubo</code> es una
-<strong>abstracción</strong>, la cual se puede representar con una
+<strong>abstracción</strong> que se puede representar con una
 <strong>caja negra</strong> con una entrada y una salida:</p>
 <div class="centered">
 <figure>
@@ -968,8 +1005,8 @@ negra</figcaption>
 </section>
 
 <section id="definición-de-conceptos-abstractos"
-class="title-slide slide level3" data-number="2.2.2">
-<h3 data-number="2.2.2"><span class="header-section-number">2.2.2</span>
+class="title-slide slide level3" data-number="2.3.2">
+<h3 data-number="2.3.2"><span class="header-section-number">2.3.2</span>
 Definición de conceptos abstractos</h3>
 <ul>
 <li><p>Las funciones también son abstracciones porque nos permiten
@@ -984,7 +1021,7 @@ enseñando a nuestro lenguaje.</p></li>
 cubo, y podremos usarlo en nuestros programas.</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.2.2.0.1">
+<section class="slide level5" data-number="2.3.2.0.1">
 
 <ul>
 <li><p>Por supuesto, nos las podemos arreglar sin definir el concepto de
@@ -1003,8 +1040,8 @@ número, pero no tendrían la habilidad de expresar el concepto de
 </section>
 
 <section id="repetición-de-código" class="title-slide slide level3"
-data-number="2.2.3">
-<h3 data-number="2.2.3"><span class="header-section-number">2.2.3</span>
+data-number="2.3.3">
+<h3 data-number="2.3.3"><span class="header-section-number">2.3.3</span>
 Repetición de código</h3>
 <ul>
 <li><p>Las funciones (y, en general, cualquier abstracción) nos permiten
@@ -1025,8 +1062,8 @@ sitio.</p></li>
 </section>
 
 <section id="generalización" class="title-slide slide level3"
-data-number="2.2.4">
-<h3 data-number="2.2.4"><span class="header-section-number">2.2.4</span>
+data-number="2.3.4">
+<h3 data-number="2.3.4"><span class="header-section-number">2.3.4</span>
 Generalización</h3>
 <ul>
 <li><p>Las funciones también son <strong>generalizaciones</strong> de
@@ -1053,7 +1090,7 @@ class="sourceCode python"><span class="dv">5</span><span class="op">*</span><spa
 etc.</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.2.4.0.1">
+<section class="slide level5" data-number="2.3.4.0.1">
 
 <ul>
 <li><p>Una de las habilidades que deberíamos pedir a un lenguaje potente
@@ -1073,7 +1110,7 @@ patrón (<em>elevar al cubo</em>).</p></li>
 generalización.</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.2.4.0.2">
+<section class="slide level5" data-number="2.3.4.0.2">
 
 <ul>
 <li><p>De esta forma, analizando ciertos <em>casos particulares</em>,
@@ -1084,15 +1121,14 @@ observamos que:</p>
 <li><p>De ahí extraemos un <em>caso general</em> (es decir, hacemos una
 <strong>generalización</strong>) que agrupa a todos los posibles casos
 particulares que cumplen ese patrón.</p>
-<p>Esa generalización también es una <strong>encapsulación</strong> que
-tiene forma de «<em>caja negra</em>», ya que oculta sus detalles
-internos al exterior.</p></li>
-<li><p>Finalmente, le damos un nombre a la caja negra, con lo que
-acabamos creando una <strong>abstracción</strong>.</p></li>
+<p>Esa generalización también es una <strong>encapsulación</strong>
+porque impide el acceso a su interior.</p></li>
+<li><p>Finalmente, le damos un nombre a la cápsula, con lo que acabamos
+creando una <strong>abstracción de caja negra</strong>.</p></li>
 </ol></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.2.4.0.3">
+<section class="slide level5" data-number="2.3.4.0.3">
 
 <ul>
 <li><p>Por ejemplo, cuando vemos que en nuestros programas es frecuente
@@ -1106,7 +1142,7 @@ le llamamos «<em>elevar al cubo</em>»:</p></li>
 style="width:80.0%" /></p>
 </div>
 </section>
-<section class="slide level5" data-number="2.2.4.0.4">
+<section class="slide level5" data-number="2.3.4.0.4">
 
 <ul>
 <li><p>Ese patrón general representa a cada miembro del grupo formado
@@ -1116,23 +1152,23 @@ entre sí (es decir, hacemos una
 <strong>parametrización</strong>).</p></li>
 <li><p>La función resultante es, al mismo tiempo:</p>
 <ul>
-<li><p>una <strong>encapsulación</strong> (porque los detalles internos
-de la función quedan ocultos dentro del cuerpo de la expresión lambda
-como si fuera una caja negra),</p></li>
-<li><p>una <strong>abstracción</strong> (porque se puede invocar a la
+<li><p>Una <strong>encapsulación</strong>, porque los detalles internos
+de la función quedan inaccesibles dentro del cuerpo de la expresión
+lambda.</p></li>
+<li><p>Una <strong>abstracción</strong>, porque se puede invocar a la
 función usando simplemente su nombre sin necesidad de saber cómo está
-hecha por dentro y, por tanto, sabiendo <em>qué</em> sin tener que saber
-<em>cómo</em> lo hace), y</p></li>
-<li><p>una <strong>generalización</strong> (porque, al estar
+hecha por dentro y, por tanto, sabiendo <em>qué</em> hace sin tener que
+saber <em>cómo</em> lo hace, como si fuera una caja negra.</p></li>
+<li><p>Una <strong>generalización</strong>, porque, al estar
 parametrizada, representa muchos casos particulares con un único caso
-general).</p></li>
+general.</p></li>
 </ul></li>
 <li><p>Al invocar a la función, se ligan sus parámetros con los
 argumentos de la llamada, lo que produce un caso particular a partir del
 caso general.</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.2.4.0.5">
+<section class="slide level5" data-number="2.3.4.0.5">
 
 <ul>
 <li><p>En resumen, el proceso conceptual sería el siguiente:</p>
@@ -1142,7 +1178,8 @@ un patrón común y que representan el mismo concepto.</p></li>
 <li><p>Generalizar esos casos particulares y parametrizar el caso
 general creando una expresión lambda que encapsula el caso
 general.</p></li>
-<li><p>Abstraer la expresión lambda dándole un nombre.</p></li>
+<li><p>Abstraer la expresión lambda dándole un nombre y creando una caja
+negra.</p></li>
 </ol></li>
 <li><p>Veamos cada paso por separado con detalle.</p></li>
 </ul>
@@ -1167,7 +1204,7 @@ centramos en estudiar aquello en lo que se parecen e ignoramos aquello
 en lo que se diferencian.</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.2.4.0.6">
+<section class="slide level5" data-number="2.3.4.0.6">
 
 <ul>
 <li><p>Haciendo eso, deducimos un patrón común que subyace a todas esas
@@ -1205,7 +1242,7 @@ así una <strong><em>expresión lambda</em></strong>:</p>
 class="sourceCode python"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="kw">lambda</span> x: x <span class="op">*</span> x <span class="op">*</span> x</span></code></pre></div></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.2.4.0.7">
+<section class="slide level5" data-number="2.3.4.0.7">
 
 <ul>
 <li><p>Los <strong>parámetros</strong> son nombres que tomarán los
@@ -1223,7 +1260,7 @@ separa el interior (el <strong>cuerpo</strong> de la expresión lambda)
 del exterior de la misma.</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.2.4.0.8">
+<section class="slide level5" data-number="2.3.4.0.8">
 
 <ul>
 <li><p>Un <strong><em>cuantificador</em></strong> es un símbolo que
@@ -1242,7 +1279,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb33-1"><a h
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>(<span class="kw">lambda</span> x: x <span class="op">*</span> x <span class="op">*</span> x)(<span class="dv">5</span>) → <span class="dv">5</span> <span class="op">*</span> <span class="dv">5</span> <span class="op">*</span> <span class="dv">5</span></span></code></pre></div></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.2.4.0.9">
+<section class="slide level5" data-number="2.3.4.0.9">
 
 <ul>
 <li><p>La expresión lambda puede usarse simplemente aplicando los
@@ -1250,10 +1287,10 @@ argumentos necesarios en cada llamada, sin necesidad de manipular
 directamente la expresión que forma su cuerpo y que es la que lleva a
 cabo el procesamiento y el cálculo del resultado.</p></li>
 <li><p>Por eso podemos decir que la expresión lambda está
-<em>encapsulada</em> formando una <strong>caja negra</strong> con una
-parte expuesta, visible y manipulable desde el exterior (sus parámetros)
-y otra parte oculta dentro de la cápsula (su cuerpo), que no
-necesitaríamos manipular para poder usar la expresión lambda.</p></li>
+<em>encapsulada</em> con una parte expuesta, visible y manipulable desde
+el exterior (sus parámetros) y otra parte inaccesible dentro de la
+cápsula (su cuerpo), que no necesitaríamos manipular para poder usar la
+expresión lambda.</p></li>
 </ul>
 </section>
 <section id="paso-3-abstracción-como-producto"
@@ -1280,7 +1317,7 @@ expresiones y toda la expresión lambda queda «oculta» bajo el nombre que
 le damos.</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.2.4.0.10">
+<section class="slide level5" data-number="2.3.4.0.10">
 
 <ul>
 <li><p>Así, ahora podemos usar su nombre en lugar de la expresión lambda
@@ -1307,7 +1344,7 @@ lambda a la que está ligada el nombre. Ahora sí es una verdadera
 abstracción.</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.2.4.0.11">
+<section class="slide level5" data-number="2.3.4.0.11">
 
 <ul>
 <li><p>La importancia de la <strong>abstracción</strong> reside en su
@@ -1323,7 +1360,7 @@ cómo funciona. Por lo tanto, es el principal medio para gestionar la
 complejidad en programas grandes.</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.2.4.0.12">
+<section class="slide level5" data-number="2.3.4.0.12">
 
 <ul>
 <li><p>Los lenguajes de programación proporcionan abstracción mediante
@@ -1331,14 +1368,14 @@ funciones (y otros elementos como procedimientos y módulos, que veremos
 posteriormente) que permiten al programador distinguir entre lo que hace
 una parte del programa y cómo se implementa esa parte.</p></li>
 <li><p>Una función, además, <strong>encapsula</strong> porque crea una
-<em>cápsula</em> alrededor de ella que sólo deja visible al exterior
+<em>cápsula</em> alrededor de ella que sólo deja accesible al exterior
 parte de su contenido; en particular, la cápsula de una función sólo
-deja pasar fuera lo necesario para poder usar la función, y oculta
-dentro todo lo demás, es decir, lo que no es necesario conocer ni
+deja pasar fuera lo necesario para poder usar la función e impide el
+acceso a todo lo demás, es decir, lo que no es necesario conocer ni
 manipular para usarla.</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.2.4.0.13">
+<section class="slide level5" data-number="2.3.4.0.13">
 
 <ul>
 <li><p>De igual importancia es la
@@ -1366,25 +1403,22 @@ otros.</p></li>
 <li><p><strong>Cápsula</strong>: Es el resultado de la encapsulación. La
 membrana de la cápsula separa lo que se expone de lo que se oculta al
 exterior.</p></li>
-<li><p><strong>Caja negra</strong>: Es una cápsula que expone sólo lo
-necesario para poder usarla y oculta el resto de detalles innecesarios.
-La «tapa» de la caja negra separa el <em>qué</em> hace del <em>cómo</em>
-lo hace.</p></li>
 <li><p><strong>Abstracción</strong>: Es un proceso y un producto.</p>
 <ul>
 <li><p>Conceptualmente, es el proceso de simplificar algo mentalmente,
 resaltando solo sus características esenciales y ocultando los detalles
 irrelevantes para el contexto en el que se está usando o
 estudiando.</p></li>
-<li><p>También se llama así al producto resultante de ese proceso. En
-ese caso, la abstracción se construye dándole un nombre a una caja negra
-que expone la información necesaria para saber <em>qué</em> hace la
-abstracción y oculta los detalles necesarios para saber <em>cómo</em> lo
-hace.</p></li>
+<li><p>También es el producto resultante de ese proceso.</p></li>
 </ul></li>
+<li><p><strong>Caja negra</strong>: Es una abstracción que se construye
+dándole un nombre a una cápsula que expone la información necesaria para
+saber <em>qué</em> hace la abstracción y que impide el acceso a los
+detalles necesarios para saber <em>cómo</em> lo hace. La «tapa» de la
+caja negra separa el <em>qué</em> del <em>cómo</em>.</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.2.4.0.14">
+<section class="slide level5" data-number="2.3.4.0.14">
 
 <ul>
 <li><p><strong>Generalización</strong>: Es el proceso de identificar un
@@ -1401,7 +1435,7 @@ sus parámetros.</p></li>
 cambiar en cada caso particular de un patrón común.</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.2.4.0.15">
+<section class="slide level5" data-number="2.3.4.0.15">
 
 <ul>
 <li><p>En resumen, creamos abstracciones:</p>
@@ -1424,8 +1458,8 @@ se repiten</strong> en varios casos particulares.</p></li>
 
 
 
-<section id="pureza" class="title-slide slide level2" data-number="2.3">
-<h2 data-number="2.3"><span class="header-section-number">2.3</span>
+<section id="pureza" class="title-slide slide level2" data-number="2.4">
+<h2 data-number="2.4"><span class="header-section-number">2.4</span>
 Pureza</h2>
 <ul>
 <li><p>Si una expresión lambda no contiene identificadores libres, el
@@ -1454,7 +1488,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb37-1"><a h
 <span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="dv">16</span></span></code></pre></div></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.3.0.0.1">
+<section class="slide level5" data-number="2.4.0.0.1">
 
 <ul>
 <li><p>En este otro ejemplo, tenemos una expresión lambda que calcula la
@@ -1472,7 +1506,7 @@ que valga <code class="sourceCode python">suma</code> fuera de <code
 class="sourceCode python">suma3</code>.</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.3.0.0.2">
+<section class="slide level5" data-number="2.4.0.0.2">
 
 <ul>
 <li><p>Se dice que una expresión lambda es <strong>pura</strong> si,
@@ -1499,7 +1533,7 @@ class="sourceCode python">suma</code>) se usa como una
 <strong>función</strong>.</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.3.0.0.3">
+<section class="slide level5" data-number="2.4.0.0.3">
 
 <ul>
 <li><p>Por ejemplo, las siguientes expresiones lambda están ordenadas de
@@ -1528,8 +1562,8 @@ expresión lambda.</p></li>
 </section>
 
 <section id="especificaciones-de-funciones"
-class="title-slide slide level2" data-number="2.4">
-<h2 data-number="2.4"><span class="header-section-number">2.4</span>
+class="title-slide slide level2" data-number="2.5">
+<h2 data-number="2.5"><span class="header-section-number">2.5</span>
 Especificaciones de funciones</h2>
 <ul>
 <li><p>La <strong>especificación de una <em>función</em></strong> es la
@@ -1553,7 +1587,7 @@ una «<strong>caja negra</strong>», que tiene unas entradas y una salida
 pero no se sabe cómo funciona por dentro.</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.4.0.0.1">
+<section class="slide level5" data-number="2.5.0.0.1">
 
 <ul>
 <li><p>Para poder <strong>usar una abstracción funcional</strong>
@@ -1576,7 +1610,7 @@ relación entre su entrada y su salida.</p></li>
 </ul></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.4.0.0.2">
+<section class="slide level5" data-number="2.5.0.0.2">
 
 <ul>
 <li><p>Hasta ahora, al especificar <strong>programas</strong>, hemos
@@ -1602,7 +1636,7 @@ de código que forman parte de un programa y que siguen el esquema de
 «<em>entrada - proceso - salida</em>» como cualquier programa).</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.4.0.0.3">
+<section class="slide level5" data-number="2.5.0.0.3">
 
 <ul>
 <li><p>Pero para especificar funciones resulta más adecuado usar el
@@ -1628,7 +1662,7 @@ función respetando su signatura y cumpliendo su precondición, la llamada
 termina cumpliendo su postcondición</em></strong>».</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.4.0.0.4">
+<section class="slide level5" data-number="2.5.0.0.4">
 
 <ul>
 <li><p>En este caso, la <strong>precondición</strong> es <code
@@ -1653,7 +1687,7 @@ lenguaje de programación que se vaya a usar para implementar la función
 (Python, en este caso).</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.4.0.0.5">
+<section class="slide level5" data-number="2.5.0.0.5">
 
 <ul>
 <li><p>Recordemos la diferencia entre:</p>
@@ -1677,7 +1711,7 @@ del conjunto imagen que cumplen la
 </ul></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.4.0.0.6">
+<section class="slide level5" data-number="2.5.0.0.6">
 
 <ul>
 <li><p>En el caso de la función <code
@@ -1703,7 +1737,7 @@ así está declarado el tipo de retorno de la función.</p></li>
 </ul></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.4.0.0.7">
+<section class="slide level5" data-number="2.5.0.0.7">
 
 <ul>
 <li><p>Las pre y postcondiciones no es necesario escribirlas de una
@@ -1726,7 +1760,7 @@ especiales que no se tienen en cuenta.</p></li>
 </ul></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.4.0.0.8">
+<section class="slide level5" data-number="2.5.0.0.8">
 
 <ul>
 <li><p>En este otro ejemplo, más completo, se especifica una función
@@ -1754,7 +1788,7 @@ coinciden</strong> (no todos los valores pertenecientes al conjunto
 origen sirven como datos de entrada válidos para la función).</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.4.0.0.9">
+<section class="slide level5" data-number="2.5.0.0.9">
 
 <ul>
 <li><p>En esta especificación, <code
@@ -1777,7 +1811,7 @@ la cadena <span
 class="math inline">\underline{\textbf{\textit{cadena}}}</span></strong>.</p></li>
 </ul>
 </section>
-<section class="slide level5" data-number="2.4.0.0.10">
+<section class="slide level5" data-number="2.5.0.0.10">
 
 <ul>
 <li><p>En realidad, las condiciones de la especificación anterior se
@@ -1798,7 +1832,7 @@ cadena\texttt{.count(\(car\))}
 <li>¿Por qué?</li>
 </ol>
 </section>
-<section class="slide level5" data-number="2.4.0.0.11">
+<section class="slide level5" data-number="2.5.0.0.11">
 
 <ul>
 <li><p>Finalmente, podríamos escribir la misma especificación en

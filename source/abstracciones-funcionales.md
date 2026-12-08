@@ -464,17 +464,17 @@ nocite: |
 
 # Abstracciones funcionales
 
-## Encapsulación y cajas negras
+## Encapsulación
 
 - **Encapsular** es encerrar varios elementos juntos dentro una **_cápsula_**
   que se puede manipular como una sola unidad, de forma que parte de lo que hay
   dentro queda visible y accesible desde el exterior, mientras que el resto
-  queda oculto e inaccesible en el interior.
+  queda inaccesible en el interior.
 
 - La **encapsulación** es el mecanismo que proporcionan los lenguajes de
   programación para que el programador pueda encapsular elementos de un
   programa, y puede verse al mismo tiempo como un mecanismo de _agrupamiento_ y
-  como un mecanismo de de _protección_.
+  un mecanismo de _protección_.
 
 - La _membrana_ de la cápsula separa el exterior del interior de la misma, y es
   una membrana _permeable_ porque permite exponer al exterior ciertos elementos
@@ -491,8 +491,8 @@ nocite: |
 
 - En general, la **interfaz** de una cápsula es todo aquello que nos permite
   interactuar con la cápsula desde el exterior de la misma y, en sentido
-  contrario, también representa la forma que tiene la cápsula de mandar señales
-  o datos al exterior.
+  contrario, también representa la manera que tiene la cápsula de mandar
+  señales o datos al exterior.
 
 - La cápsula tiene un espacio de nombres local que guarda las ligaduras que van
   dentro de la cápsula y que previenen el _name clash_, haciendo que una
@@ -515,46 +515,19 @@ nocite: |
 - Con una caja negra sólo se puede interactuar mediante sus entradas y salidas,
   sin necesidad (ni posibilidad) de saber lo que hay dentro.
 
----
+## Abstracción
 
 - **Abstraer** es quedarse con la idea esencial de aquello que se está
   estudiando. El producto resultante de ese proceso se llama **_abstracción_**.
 
-- Por tanto, la **abstracción** es, al mismo tiempo, una acción y un producto:
+- Por tanto, la **abstracción** es, al mismo tiempo, un proceso y un producto:
 
-  - Como **_acción_**, es el proceso mental que consiste en centrarse en lo que
+  - Como **_proceso_**, es el acto mental que consiste en centrarse en lo que
     es importante y esencial en un determinado momento e ignorar los detalles
     que en ese momento no resultan importantes.
 
-  - Como **_producto_**, es una cápsula que contiene un mecanismo más o menos
-    complejo y a la que se le da un nombre. De esta forma, podemos referirnos a
-    todo el mecanismo simplemente usando ese nombre sin tener que conocer su
-    composición interna ni sus detalles internos de funcionamiento.
-
----
-
-- Por tanto, para usar la abstracción nos bastará con conocer su _nombre_ y
-  saber _qué hace_, sin necesidad de saber _cómo lo hace_ ni qué elementos la
-  forman _internamente_.
-
-- En consecuencia, las abstracciones están _encapsuladas_, pero no de cualquier
-  manera, sino de forma que:
-
-  - lo que queda visible desde el exterior de la cápsula es _qué hace la
-    abstracción_, y
-
-  - lo que se oculta en el interior es _cómo lo hace_.
-
-!CAJA
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-- Eso quiere decir que **las abstracciones se pueden representar como _cajas
-  negras_** o, dicho de otra manera, que **las cajas negras son una forma de
-  representar abstracciones**.
-
-- Esas abstracciones se denominan **abstracciones de caja negra** (_black box
-  abstractions_), y son las que trabajaremos en este curso.
-
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  - Como **_producto_**, es todo aquello que se puede manipular sabiendo _qué_
+    hace sin tener que saber _cómo_ lo hace.
 
 ---
 
@@ -568,6 +541,37 @@ nocite: |
 
   - Crear casos generales a partir de patrones que se repiten.
 
+### Abstracción de caja negra
+
+- Podemos crear una abstracción de la siguiente forma:
+
+  #. Creamos una cápsula que:
+
+     - _exponga_ al exterior justamente aquello que es necesario conocer para
+       poder usarla (el **_qué_** hace).
+
+     - _impida el acceso_ de todos los demás detalles internos de
+       funcionamiento (el **_cómo_** lo hace).
+
+  #. Le damos un nombre a esa cápsula. De esta forma, podremos referirnos a
+     todo el mecanismo simplemente usando ese nombre sin tener que conocer su
+     composición interna ni sus detalles internos de funcionamiento.
+
+- De esta forma, para usar la abstracción nos bastará con conocer su _nombre_ y
+  saber _qué hace_, sin necesidad de saber _cómo lo hace_ ni qué elementos la
+  forman _internamente_.
+
+---
+
+!CAJA
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Esas abstracciones se denominan **abstracciones de caja negra** (_black box
+abstractions_), y son las que trabajaremos en este curso.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Existe otro tipo de abstracción denominada **abstracción metalingüística**,
+  que no estudiaremos aquí.
+
 ## Las funciones como abstracciones
 
 - Recordemos la definición de la función !PYTHON(area):
@@ -578,7 +582,7 @@ nocite: |
   ```
 
 - Aunque es muy sencilla, la función !PYTHON(area) ejemplifica la propiedad más
-  potente de las funciones definidas por el programador: la **abstracción**.
+  potente de las funciones: la **abstracción**.
 
 - La función !PYTHON(area) está definida sobre la función !PYTHON(cuadrado),
   pero sólo necesita saber de ella qué resultados de salida devuelve a partir
@@ -646,7 +650,7 @@ nocite: |
   el resultado.
 
 - Los detalles de implementación quedan ocultos y por eso también decimos que
-  !PYTHON(cubo) es una **abstracción**, la cual se puede representar con una
+  !PYTHON(cubo) es una **abstracción** que se puede representar con una
   **caja negra** con una entrada y una salida:
 
   !DOT(funcion-cubo-como-caja-negra.svg)(La función `cubo` como caja negra)(width=50%)
@@ -755,11 +759,11 @@ nocite: |
      **generalización**) que agrupa a todos los posibles casos particulares que
      cumplen ese patrón.
 
-     Esa generalización también es una **encapsulación** que tiene forma de
-     «_caja negra_», ya que oculta sus detalles internos al exterior.
+     Esa generalización también es una **encapsulación** porque impide el
+     acceso a su interior.
 
-  #. Finalmente, le damos un nombre a la caja negra, con lo que acabamos
-     creando una **abstracción**.
+  #. Finalmente, le damos un nombre a la cápsula, con lo que acabamos
+     creando una **abstracción de caja negra**.
 
 ---
 
@@ -796,16 +800,16 @@ cg [label = "(caso general)"]
 
 - La función resultante es, al mismo tiempo:
 
-  - una **encapsulación** (porque los detalles internos de la función quedan
-    ocultos dentro del cuerpo de la expresión lambda como si fuera una caja
-    negra),
+  - Una **encapsulación**, porque los detalles internos de la función quedan
+    inaccesibles dentro del cuerpo de la expresión lambda.
 
-  - una **abstracción** (porque se puede invocar a la función usando
+  - Una **abstracción**, porque se puede invocar a la función usando
     simplemente su nombre sin necesidad de saber cómo está hecha por dentro y,
-    por tanto, sabiendo _qué_ sin tener que saber _cómo_ lo hace), y
+    por tanto, sabiendo _qué_ hace sin tener que saber _cómo_ lo hace, como si
+    fuera una caja negra.
 
-  - una **generalización** (porque, al estar parametrizada, representa muchos
-    casos particulares con un único caso general).
+  - Una **generalización**, porque, al estar parametrizada, representa muchos
+    casos particulares con un único caso general.
 
 - Al invocar a la función, se ligan sus parámetros con los argumentos de la
   llamada, lo que produce un caso particular a partir del caso general.
@@ -820,7 +824,7 @@ cg [label = "(caso general)"]
   2. Generalizar esos casos particulares y parametrizar el caso general
      creando una expresión lambda que encapsula el caso general.
 
-  3. Abstraer la expresión lambda dándole un nombre.
+  3. Abstraer la expresión lambda dándole un nombre y creando una caja negra.
 
 - Veamos cada paso por separado con detalle.
 
@@ -919,11 +923,10 @@ cg [label = "(caso general)"]
   expresión que forma su cuerpo y que es la que lleva a cabo el procesamiento y
   el cálculo del resultado.
 
-- Por eso podemos decir que la expresión lambda está _encapsulada_ formando una
-  **caja negra** con una parte expuesta, visible y manipulable desde el
-  exterior (sus parámetros) y otra parte oculta dentro de la cápsula (su
-  cuerpo), que no necesitaríamos manipular para poder usar la
-  expresión lambda.
+- Por eso podemos decir que la expresión lambda está _encapsulada_ con una
+  parte expuesta, visible y manipulable desde el exterior (sus parámetros) y
+  otra parte inaccesible dentro de la cápsula (su cuerpo), que no
+  necesitaríamos manipular para poder usar la expresión lambda.
 
 !UNUN(Paso 3: Abstracción como producto)
 
@@ -999,10 +1002,10 @@ cg [label = "(caso general)"]
   programa y cómo se implementa esa parte.
 
 - Una función, además, **encapsula** porque crea una _cápsula_ alrededor de
-  ella que sólo deja visible al exterior parte de su contenido; en particular,
-  la cápsula de una función sólo deja pasar fuera lo necesario para poder usar
-  la función, y oculta dentro todo lo demás, es decir, lo que no es necesario
-  conocer ni manipular para usarla.
+  ella que sólo deja accesible al exterior parte de su contenido; en
+  particular, la cápsula de una función sólo deja pasar fuera lo necesario para
+  poder usar la función e impide el acceso a todo lo demás, es decir, lo que no
+  es necesario conocer ni manipular para usarla.
 
 ---
 
@@ -1028,20 +1031,18 @@ cg [label = "(caso general)"]
 - **Cápsula**: Es el resultado de la encapsulación. La membrana de la cápsula
   separa lo que se expone de lo que se oculta al exterior.
 
-- **Caja negra**: Es una cápsula que expone sólo lo necesario para poder usarla
-  y oculta el resto de detalles innecesarios. La «tapa» de la caja negra separa
-  el _qué_ hace del _cómo_ lo hace.
-
 - **Abstracción**: Es un proceso y un producto.
 
   - Conceptualmente, es el proceso de simplificar algo mentalmente, resaltando
     solo sus características esenciales y ocultando los detalles irrelevantes
     para el contexto en el que se está usando o estudiando.
 
-  - También se llama así al producto resultante de ese proceso. En ese caso, la
-    abstracción se construye dándole un nombre a una caja negra que expone la
-    información necesaria para saber _qué_ hace la abstracción y oculta los
-    detalles necesarios para saber _cómo_ lo hace.
+  - También es el producto resultante de ese proceso.
+
+- **Caja negra**: Es una abstracción que se construye dándole un nombre a una
+  cápsula que expone la información necesaria para saber _qué_ hace la
+  abstracción y que impide el acceso a los detalles necesarios para saber
+  _cómo_ lo hace. La «tapa» de la caja negra separa el _qué_ del _cómo_.
 
 ---
 
