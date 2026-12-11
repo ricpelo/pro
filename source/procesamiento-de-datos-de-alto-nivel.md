@@ -238,9 +238,6 @@ $$\text{Tipos} \begin{cases}
 
 ---
 
-- El _hash_ de un dato es un número que **representa al dato y a todo su
-  contenido**.
-
 - En cierto modo, ese número **_resume_ el estado del dato** en un simple
   número entero.
 
@@ -261,7 +258,7 @@ $$\text{Tipos} \begin{cases}
   TypeError: unhashable type: 'list'
   ```
 
----
+!UNUN(Propiedad fundamental)
 
 - Si dos datos *hashables* son iguales, entonces deben tener el mismo _hash_:
 
@@ -273,31 +270,40 @@ $$\text{Tipos} \begin{cases}
 
   En cambio, si dos datos son distintos, sus _hash_ no tienen por qué serlo.
 
+---
+
 - El _hash_ de un dato se calcula en función de alguna característica
   intrínseca al dato, y depende del mecanismo de igualdad que se use para los
   datos de ese tipo (_igualdad estructural_ o _igualdad referencial_):
 
   - Si el dato usa **igualdad estructural**, el _hash_ del dato dependerá de su
-    estado interno o de su contenido.
+    estado interno o de su contenido, igual que el algoritmo usado para
+    comprobar la igualdad de ese dato con otro.
+
+    En este caso, el _hash_ del dato es un número que **representa al dato y a
+    todo su contenido** (_resume_ el estado del dato en un sólo número).
 
   - Si el dato usa **igualdad referencial**, el _hash_ del dato se calculará a
-    partir de su identidad.
+    partir de su identidad, igual que se hace para comprobar la igualdad de ese
+    dato con otro.
 
-- En cualquiera de ambos casos, el algoritmo concreto que se usa no nos
-  preocupa por ahora.
+    En este caso, el _hash_ del dato no representa su estado interno.
 
-- También influye el hecho de que el dato sea _mutable_ o _inmutable_.
+- Sea como sea, el algoritmo concreto que se usa no nos preocupa por ahora.
 
 ---
 
+- El que un dato sea _mutable_ o _inmutable_ también puede influir en el hecho
+  de que sea _hashable_ o no.
+
 - Si el dato es **inmutable**:
 
-  - La mayoría de los valores inmutables predefinidos en Python son
-    *hashables*, incluyendo los de tipo `int`, `float`, `str` y `bool`, así
-    como las funciones y el valor `None`.
+  - La mayoría de los tipos inmutables predefinidos en Python son _hashables_,
+    incluyendo los de tipo `int`, `float`, `str` y `bool`, así como las
+    funciones y el valor `None`.
 
-  - En general, las **colecciones inmutables** también son _hashables_. En
-    concreto:
+  - En general, las **colecciones inmutables** predefinidas también son
+    _hashables_. En concreto:
 
     - Los rangos siempre son _hashables_.
 
@@ -308,20 +314,20 @@ $$\text{Tipos} \begin{cases}
 
 - Si el dato es **mutable**:
 
-  - Un objeto no puede ser hashable si su igualdad depende de su estado
+  - Un objeto no puede ser _hashable_ si su igualdad depende de su estado
     mutable (es decir, si tiene **igualdad estructural**).
 
   - Por ese motivo, los contenedores mutables que se comparan por su contenido
-    no son hashables.
+    no son _hashables_.
 
   - En cambio, los objetos mutables que usan **igualdad referencial** (es
     decir, aquellos que son iguales cuando son _idénticos_) sí pueden ser
-    hashables.
+    _hashables_.
 
-  - Las **colecciones mutables** (como las listas o los diccionarios) **NO**
-    son *hashables* **en general**, ya que esas colecciones tienen igualdad
-    estructural y, por tanto, si su contenido cambia, su _hash_ también
-    cambiaría, lo cual está prohibido.
+  - Las **colecciones mutables** predefinidas (como las listas o los
+    diccionarios) **NO** son *hashables* **en general**, ya que esas
+    colecciones tienen igualdad estructural y, por tanto, si su contenido
+    cambia, su _hash_ también cambiaría, lo cual está prohibido.
 
 ---
 
@@ -373,6 +379,12 @@ Los _hash_ **permiten el acceso _directo_ a un dato** dentro de una colección.
 - No se debe confundir el !PYTHON(id) de un dato con el !PYTHON(hash) del dato,
   aunque a veces el _hash_ se calcule a partir del !PYTHON(id):
 
+  !ifdef(HTML)(::: {style="font-size: 0.89em;"})
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  \begingroup
+  \small
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
   +-----------------------------------------------------------------------+----------------------------------------------------------------------------+
   | Función `id`                                                          | Función `hash`                                                             |
   +:=====================================================================:+:==========================================================================:+
@@ -382,23 +394,24 @@ Los _hash_ **permiten el acceso _directo_ a un dato** dentro de una colección.
   +-----------------------------------------------------------------------+----------------------------------------------------------------------------+
   | - Puede haber datos iguales pero no idénticos.                        | - Si dos datos son iguales, sus _hash_ también deben serlo.                |
   +-----------------------------------------------------------------------+----------------------------------------------------------------------------+
-  | - Su valor no depende del estado interno del dato y,                  | - Su valor se obtiene a partir del estado interno del dato (y, por tanto,  |
-  |   por tanto, tampoco de su contenido.                                 |   de su contenido), usando una fórmula matemática.                         |
+  | - Su valor no depende del estado interno del dato y,                  | - Con igualdad estructural, su valor puede depender del estado interno del |
+  |   por tanto, tampoco de su contenido.                                 |   dato (y, por tanto, también de su contenido).                            |
   +-----------------------------------------------------------------------+----------------------------------------------------------------------------+
-  | - Por tanto, no cambia si se modifica el dato.                        | - Por tanto, un dato mutable no puede ser _hashable_, ya que su _hash_     |
-  |                                                                       |   cambiaría al cambiar su contenido o estado interno.                      |
+  | - Por tanto, no cambia si se modifica el dato.                        | - Con igualdad estructural, un dato mutable no puede ser _hashable_, ya    |
+  |                                                                       |   que su _hash_ cambiaría al cambiar su contenido o estado interno.        |
   +-----------------------------------------------------------------------+----------------------------------------------------------------------------+
+
+  !ifdef(HTML)(:::)(\endgroup)
 
 # Flujos perezosos
 
 ## Iterables e iteradores
 
-- Se dice que un dato compuesto es **iterable** cuando se puede acceder a todos
-  sus elementos de uno en uno, operación que se denomina **recorrer** el
-  iterable.
+- Un objeto o dato compuesto es **iterable** si es capaz de devolver sus
+  elementos por separado, de uno en uno.
 
-- Gracias a esto, se dice que un iterable nos permite _visitar_ sus elementos
-  o, también, _iterar_ sobre sus elementos.
+- Cuando recuperamos uno de los elementos del iterable, decimos que estamos
+  _visitando_ ese elemento en el iterable.
 
 - Como iterables tenemos:
 
@@ -407,18 +420,21 @@ Los _hash_ **permiten el acceso _directo_ a un dato** dentro de una colección.
   - Estructuras no secuenciales: diccionarios y conjuntos.
 
 - Los iterables no representan un tipo concreto, sino más bien una _familia_ de
-  tipos que comparten la misma propiedad.
+  tipos que comparten una misma propiedad.
 
 - Muchas funciones actúan sobre iterables en general, en lugar de hacerlo sobre
-  un tipo estructurado concreto (lista, tupla, ...).
+  un tipo estructurado concreto.
 
 ---
 
-- Por ejemplo, las listas nos permiten acceder a todos sus elementos de uno en
-  uno y, por tanto, podemos recorrerla.
+- Se denomina **recorrer el iterable**, **_iterar_ el iterable** o **esquema de
+  recorrido** al proceso que consiste en visitar los elementos de un iterable,
+  de uno en uno, una sola vez cada uno, hasta que se hayan visitado todos o se
+  decida detener el proceso antes por alguna razón.
 
-- Para _visitar_ sus elementos podemos usar la _indexación_, y para _recorrer_
-  toda la lista podemos usar un _bucle_:
+- Por ejemplo, las listas nos permiten acceder a sus elementos de uno en uno
+  (_visitarlos_) usando la _indexación_, y para _recorrer_ toda la lista
+  podemos usar un _bucle_:
 
   ```python
   def recorrer_lista(l):
@@ -428,23 +444,23 @@ Los _hash_ **permiten el acceso _directo_ a un dato** dentro de una colección.
           i += 1
   ```
 
-- Pero hay que hacerlo bien para asegurarse de que no se visita el mismo
-  elemento dos veces, o se quedan elementos sin visitar, o se intenta acceder a
-  un elemento inexistente a través de un índice que está fuera del rango
-  permitido por la lista.
+- El inconveniente de esta técnica es que hay que asegurarse de que no se
+  visita el mismo elemento dos veces, o se quedan elementos sin visitar, o se
+  intenta acceder a un elemento inexistente a través de un índice que está
+  fuera del rango permitido por la lista.
 
 ---
 
-- La manera general de recorrer un dato iterable es usando un **iterador**.
+- La manera general de recorrer un iterable es usando un **iterador**.
 
-  De hecho, técnicamente, **un _iterable_ se define** como aquel dato al que le
-  podemos asociar, al menos, un **_iterador_**.
+  De hecho, técnicamente, también podemos definir un iterable como cualquier
+  objeto al que le podemos asociar, al menos, un iterador.
 
 - Un **iterador** es un objeto que sabe cómo **recorrer** un iterable concreto.
 
-- Para ello, el iterador crea un **flujo de datos _perezoso_** que va
-  entregando los elementos de ese iterable de uno en uno a medida que se los
-  vamos solicitando.
+- Un iterador representa un **flujo de datos _perezoso_** que va entregando los
+  elementos de su iterable asociado, de uno en uno y sin repetir ninguno, a
+  medida que se los vamos solicitando (bajo demanda).
 
 - Los sucesivos elementos del flujo de datos se van obteniendo al llamar
   repetidamente a la función !PYTHON(next) aplicada al iterador.
@@ -458,8 +474,6 @@ Los _hash_ **permiten el acceso _directo_ a un dato** dentro de una colección.
 
 - Se puede obtener un iterador a partir de cualquier dato iterable aplicando la
   función !PYTHON(iter) al iterable.
-
-  (Recordemos que todo iterable puede tener asociado un iterador.)
 
 - Ejemplo de uso de !PYTHON(iter) y !PYTHON(next):
 
@@ -495,7 +509,10 @@ Los _hash_ **permiten el acceso _directo_ a un dato** dentro de una colección.
   - Son **perezosos** porque van generando sus elementos a medida que los va
     entregando, en lugar de generarlos todos a la vez primero.
 
-  - Son **de un solo uso** porque cada elemento sólo se entrega una vez.
+  - Son **de un solo uso** porque cada elemento sólo se entrega una vez, y
+    cuando se entregan todos, el iterador se agota y no entrega más.
+
+    (Hay excepciones de iteradores infinitos que veremos luego.)
 
 - Además, **los iteradores son iterables que actúan como sus propios
   iteradores**:

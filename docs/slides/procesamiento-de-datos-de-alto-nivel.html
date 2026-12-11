@@ -18,6 +18,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -118,6 +124,26 @@
     }
     div.csl-indent {
       margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
     }  </style>
   <link rel="stylesheet" href="./reveal.js/dist/theme/solarized.css" id="theme">
   <link rel="stylesheet" href="custom.css"/>
@@ -489,8 +515,6 @@ diccionario deben ser <em>hashables</em>.</p></li>
 <section class="slide level5" data-number="1.4.0.0.1">
 
 <ul>
-<li><p>El <em>hash</em> de un dato es un número que <strong>representa
-al dato y a todo su contenido</strong>.</p></li>
 <li><p>En cierto modo, ese número <strong><em>resume</em> el estado del
 dato</strong> en un simple número entero.</p></li>
 <li><p>Ejemplos:</p>
@@ -509,8 +533,9 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a hr
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="pp">TypeError</span>: unhashable <span class="bu">type</span>: <span class="st">&#39;list&#39;</span></span></code></pre></div></li>
 </ul>
 </section>
-<section class="slide level5" data-number="1.4.0.0.2">
-
+<section id="propiedad-fundamental"
+class="slide level5 unnumbered unlisted">
+<h5 class="unnumbered unlisted">Propiedad fundamental</h5>
 <ul>
 <li><p>Si dos datos <em>hashables</em> son iguales, entonces deben tener
 el mismo <em>hash</em>:</p>
@@ -524,34 +549,46 @@ class="math inline">y</span><code>)</code>.</p>
 </div>
 <p>En cambio, si dos datos son distintos, sus <em>hash</em> no tienen
 por qué serlo.</p></li>
+</ul>
+</section>
+<section class="slide level5" data-number="1.4.0.0.2">
+
+<ul>
 <li><p>El <em>hash</em> de un dato se calcula en función de alguna
 característica intrínseca al dato, y depende del mecanismo de igualdad
 que se use para los datos de ese tipo (<em>igualdad estructural</em> o
 <em>igualdad referencial</em>):</p>
 <ul>
 <li><p>Si el dato usa <strong>igualdad estructural</strong>, el
-<em>hash</em> del dato dependerá de su estado interno o de su
-contenido.</p></li>
+<em>hash</em> del dato dependerá de su estado interno o de su contenido,
+igual que el algoritmo usado para comprobar la igualdad de ese dato con
+otro.</p>
+<p>En este caso, el <em>hash</em> del dato es un número que
+<strong>representa al dato y a todo su contenido</strong>
+(<em>resume</em> el estado del dato en un sólo número).</p></li>
 <li><p>Si el dato usa <strong>igualdad referencial</strong>, el
-<em>hash</em> del dato se calculará a partir de su identidad.</p></li>
+<em>hash</em> del dato se calculará a partir de su identidad, igual que
+se hace para comprobar la igualdad de ese dato con otro.</p>
+<p>En este caso, el <em>hash</em> del dato no representa su estado
+interno.</p></li>
 </ul></li>
-<li><p>En cualquiera de ambos casos, el algoritmo concreto que se usa no
-nos preocupa por ahora.</p></li>
-<li><p>También influye el hecho de que el dato sea <em>mutable</em> o
-<em>inmutable</em>.</p></li>
+<li><p>Sea como sea, el algoritmo concreto que se usa no nos preocupa
+por ahora.</p></li>
 </ul>
 </section>
 <section class="slide level5" data-number="1.4.0.0.3">
 
 <ul>
+<li><p>El que un dato sea <em>mutable</em> o <em>inmutable</em> también
+puede influir en el hecho de que sea <em>hashable</em> o no.</p></li>
 <li><p>Si el dato es <strong>inmutable</strong>:</p>
 <ul>
-<li><p>La mayoría de los valores inmutables predefinidos en Python son
+<li><p>La mayoría de los tipos inmutables predefinidos en Python son
 <em>hashables</em>, incluyendo los de tipo <code>int</code>,
 <code>float</code>, <code>str</code> y <code>bool</code>, así como las
 funciones y el valor <code>None</code>.</p></li>
-<li><p>En general, las <strong>colecciones inmutables</strong> también
-son <em>hashables</em>. En concreto:</p>
+<li><p>En general, las <strong>colecciones inmutables</strong>
+predefinidas también son <em>hashables</em>. En concreto:</p>
 <ul>
 <li><p>Los rangos siempre son <em>hashables</em>.</p></li>
 <li><p>Las tuplas y los <code
@@ -566,19 +603,19 @@ son <em>hashables</em> si sus elementos también lo son.</p></li>
 <ul>
 <li><p>Si el dato es <strong>mutable</strong>:</p>
 <ul>
-<li><p>Un objeto no puede ser hashable si su igualdad depende de su
-estado mutable (es decir, si tiene <strong>igualdad
+<li><p>Un objeto no puede ser <em>hashable</em> si su igualdad depende
+de su estado mutable (es decir, si tiene <strong>igualdad
 estructural</strong>).</p></li>
 <li><p>Por ese motivo, los contenedores mutables que se comparan por su
-contenido no son hashables.</p></li>
+contenido no son <em>hashables</em>.</p></li>
 <li><p>En cambio, los objetos mutables que usan <strong>igualdad
 referencial</strong> (es decir, aquellos que son iguales cuando son
-<em>idénticos</em>) sí pueden ser hashables.</p></li>
-<li><p>Las <strong>colecciones mutables</strong> (como las listas o los
-diccionarios) <strong>NO</strong> son <em>hashables</em> <strong>en
-general</strong>, ya que esas colecciones tienen igualdad estructural y,
-por tanto, si su contenido cambia, su <em>hash</em> también cambiaría,
-lo cual está prohibido.</p></li>
+<em>idénticos</em>) sí pueden ser <em>hashables</em>.</p></li>
+<li><p>Las <strong>colecciones mutables</strong> predefinidas (como las
+listas o los diccionarios) <strong>NO</strong> son <em>hashables</em>
+<strong>en general</strong>, ya que esas colecciones tienen igualdad
+estructural y, por tanto, si su contenido cambia, su <em>hash</em>
+también cambiaría, lo cual está prohibido.</p></li>
 </ul></li>
 </ul>
 </section>
@@ -640,6 +677,7 @@ con el <code
 class="sourceCode python"><span class="bu">hash</span></code> del dato,
 aunque a veces el <em>hash</em> se calcule a partir del <code
 class="sourceCode python"><span class="bu">id</span></code>:</p>
+<div style="font-size: 0.89em;">
 <table>
 <colgroup>
 <col style="width: 48%" />
@@ -683,8 +721,8 @@ serlo.</li>
 tampoco de su contenido.</li>
 </ul></td>
 <td style="text-align: center;"><ul>
-<li>Su valor se obtiene a partir del estado interno del dato (y, por
-tanto, de su contenido), usando una fórmula matemática.</li>
+<li>Con igualdad estructural, su valor puede depender del estado interno
+del dato (y, por tanto, también de su contenido).</li>
 </ul></td>
 </tr>
 <tr>
@@ -692,12 +730,14 @@ tanto, de su contenido), usando una fórmula matemática.</li>
 <li>Por tanto, no cambia si se modifica el dato.</li>
 </ul></td>
 <td style="text-align: center;"><ul>
-<li>Por tanto, un dato mutable no puede ser <em>hashable</em>, ya que su
-<em>hash</em> cambiaría al cambiar su contenido o estado interno.</li>
+<li>Con igualdad estructural, un dato mutable no puede ser
+<em>hashable</em>, ya que su <em>hash</em> cambiaría al cambiar su
+contenido o estado interno.</li>
 </ul></td>
 </tr>
 </tbody>
-</table></li>
+</table>
+</div></li>
 </ul>
 </section>
 </section>
@@ -713,56 +753,59 @@ data-number="2.1">
 <h2 data-number="2.1"><span class="header-section-number">2.1</span>
 Iterables e iteradores</h2>
 <ul>
-<li><p>Se dice que un dato compuesto es <strong>iterable</strong> cuando
-se puede acceder a todos sus elementos de uno en uno, operación que se
-denomina <strong>recorrer</strong> el iterable.</p></li>
-<li><p>Gracias a esto, se dice que un iterable nos permite
-<em>visitar</em> sus elementos o, también, <em>iterar</em> sobre sus
-elementos.</p></li>
+<li><p>Un objeto o dato compuesto es <strong>iterable</strong> si es
+capaz de devolver sus elementos por separado, de uno en uno.</p></li>
+<li><p>Cuando recuperamos uno de los elementos del iterable, decimos que
+estamos <em>visitando</em> ese elemento en el iterable.</p></li>
 <li><p>Como iterables tenemos:</p>
 <ul>
 <li><p>Todas las secuencias: listas, cadenas, tuplas y rangos.</p></li>
 <li><p>Estructuras no secuenciales: diccionarios y conjuntos.</p></li>
 </ul></li>
 <li><p>Los iterables no representan un tipo concreto, sino más bien una
-<em>familia</em> de tipos que comparten la misma propiedad.</p></li>
+<em>familia</em> de tipos que comparten una misma propiedad.</p></li>
 <li><p>Muchas funciones actúan sobre iterables en general, en lugar de
-hacerlo sobre un tipo estructurado concreto (lista, tupla, …).</p></li>
+hacerlo sobre un tipo estructurado concreto.</p></li>
 </ul>
 </section>
 <section class="slide level5" data-number="2.1.0.0.1">
 
 <ul>
-<li><p>Por ejemplo, las listas nos permiten acceder a todos sus
-elementos de uno en uno y, por tanto, podemos recorrerla.</p></li>
-<li><p>Para <em>visitar</em> sus elementos podemos usar la
-<em>indexación</em>, y para <em>recorrer</em> toda la lista podemos usar
-un <em>bucle</em>:</p>
+<li><p>Se denomina <strong>recorrer el iterable</strong>,
+<strong><em>iterar</em> el iterable</strong> o <strong>esquema de
+recorrido</strong> al proceso que consiste en visitar los elementos de
+un iterable, de uno en uno, una sola vez cada uno, hasta que se hayan
+visitado todos o se decida detener el proceso antes por alguna
+razón.</p></li>
+<li><p>Por ejemplo, las listas nos permiten acceder a sus elementos de
+uno en uno (<em>visitarlos</em>) usando la <em>indexación</em>, y para
+<em>recorrer</em> toda la lista podemos usar un <em>bucle</em>:</p>
 <div class="sourceCode" id="cb2"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> recorrer_lista(l):</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    i <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> i <span class="op">&lt;</span> <span class="bu">len</span>(l):</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(l[i])</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        i <span class="op">+=</span> <span class="dv">1</span></span></code></pre></div></li>
-<li><p>Pero hay que hacerlo bien para asegurarse de que no se visita el
-mismo elemento dos veces, o se quedan elementos sin visitar, o se
-intenta acceder a un elemento inexistente a través de un índice que está
-fuera del rango permitido por la lista.</p></li>
+<li><p>El inconveniente de esta técnica es que hay que asegurarse de que
+no se visita el mismo elemento dos veces, o se quedan elementos sin
+visitar, o se intenta acceder a un elemento inexistente a través de un
+índice que está fuera del rango permitido por la lista.</p></li>
 </ul>
 </section>
 <section class="slide level5" data-number="2.1.0.0.2">
 
 <ul>
-<li><p>La manera general de recorrer un dato iterable es usando un
+<li><p>La manera general de recorrer un iterable es usando un
 <strong>iterador</strong>.</p>
-<p>De hecho, técnicamente, <strong>un <em>iterable</em> se
-define</strong> como aquel dato al que le podemos asociar, al menos, un
-<strong><em>iterador</em></strong>.</p></li>
+<p>De hecho, técnicamente, también podemos definir un iterable como
+cualquier objeto al que le podemos asociar, al menos, un
+iterador.</p></li>
 <li><p>Un <strong>iterador</strong> es un objeto que sabe cómo
 <strong>recorrer</strong> un iterable concreto.</p></li>
-<li><p>Para ello, el iterador crea un <strong>flujo de datos
-<em>perezoso</em></strong> que va entregando los elementos de ese
-iterable de uno en uno a medida que se los vamos solicitando.</p></li>
+<li><p>Un iterador representa un <strong>flujo de datos
+<em>perezoso</em></strong> que va entregando los elementos de su
+iterable asociado, de uno en uno y sin repetir ninguno, a medida que se
+los vamos solicitando (bajo demanda).</p></li>
 <li><p>Los sucesivos elementos del flujo de datos se van obteniendo al
 llamar repetidamente a la función <code
 class="sourceCode python"><span class="bu">next</span></code> aplicada
@@ -784,9 +827,7 @@ lanzando esa excepción.</p></li>
 <li><p>Se puede obtener un iterador a partir de cualquier dato iterable
 aplicando la función <code
 class="sourceCode python"><span class="bu">iter</span></code> al
-iterable.</p>
-<p>(Recordemos que todo iterable puede tener asociado un
-iterador.)</p></li>
+iterable.</p></li>
 <li><p>Ejemplo de uso de <code
 class="sourceCode python"><span class="bu">iter</span></code> y <code
 class="sourceCode python"><span class="bu">next</span></code>:</p>
@@ -824,7 +865,9 @@ uso</strong>:</p>
 a medida que los va entregando, en lugar de generarlos todos a la vez
 primero.</p></li>
 <li><p>Son <strong>de un solo uso</strong> porque cada elemento sólo se
-entrega una vez.</p></li>
+entrega una vez, y cuando se entregan todos, el iterador se agota y no
+entrega más.</p>
+<p>(Hay excepciones de iteradores infinitos que veremos luego.)</p></li>
 </ul></li>
 <li><p>Además, <strong>los iteradores son iterables que actúan como sus
 propios iteradores</strong>:</p>
