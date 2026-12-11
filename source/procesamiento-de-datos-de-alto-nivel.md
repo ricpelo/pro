@@ -37,7 +37,8 @@ nocite: |
 
   - _Abstraer_ consiste en coger un elemento (normalmente complejo), darle un
     nombre y ocultar sus detalles internos (es decir, los elementos que lo
-    componen) dentro de una caja negra.
+    componen) dentro de una caja negra que se puede usar sin saber cómo
+    funciona por dentro.
 
 - Lo interesante es que la composición y la abstracción son dos mecanismos
   _recursivos_:
@@ -108,7 +109,8 @@ nocite: |
 
 - Una **colección** en Python es un objeto que **representa un número finito de
   elementos (bien almacenándolos o bien generándolos)**, y que proporciona una
-  **interfaz estandarizada** para acceder, recorrer y consultar esos elementos.
+  **interfaz estandarizada** en forma de operaciones para acceder, recorrer y
+  consultar esos elementos.
 
 - Entre otras operaciones, una colección admite:
 
@@ -131,9 +133,9 @@ nocite: |
 
 - Según su **secuencialidad**:
 
-  - **Secuencias:** Son aquellos en los que se puede acceder directamente y de
-    forma eficiente a cada uno de sus elementos indicando la posición que
-    ocupan dentro de la secuencia.
+  - **Secuencias:** Son aquellos en los que se puede **acceder directamente y
+    de forma eficiente** a cada uno de sus elementos indicando la _posición_
+    que ocupan dentro de la secuencia.
 
     Por tanto, son colecciones _ordenadas_ por posición, ya que sus elementos
     están ordenados dentro de la secuencia según la posición en la que se
@@ -172,15 +174,16 @@ cambiar también su estado interno.
 
 - Según su **materiabilidad**:
 
-  - **Materializadas**: todos los elementos se encuentran almacenados en
-    memoria simultáneamente ocupando el espacio que sea necesario.
+  - **Materializadas** (o **estrictas**): todos los elementos ya se han creado
+    y se encuentran almacenados en memoria simultáneamente ocupando el espacio
+    que sea necesario.
 
-  - **Calculadas**: los elementos no están todos almacenados en memoria
-    simultáneamente, sino que se calculan y se entregan individualmente a
-    medida que se accede a cada uno de ellos.
+  - **Calculadas** (o **perezosas**): los elementos no están todos almacenados
+    en memoria simultáneamente, sino que se calculan, se crean y se entregan
+    individualmente a medida que se accede a cada uno de ellos.
 
-- En Python, los **rangos** son colecciones calculadas, mientras que el resto
-  de colecciones son materializadas.
+- En Python, los **rangos** son colecciones calculadas, mientras que las demás
+  colecciones son materializadas.
 
 ---
 
