@@ -427,10 +427,13 @@ Los _hash_ **permiten el acceso _directo_ a un dato** dentro de una colección.
 
 ---
 
-- Se denomina **recorrer el iterable**, **_iterar_ el iterable** o **esquema de
-  recorrido** al proceso que consiste en visitar los elementos de un iterable,
-  de uno en uno, una sola vez cada uno, hasta que se hayan visitado todos o se
-  decida detener el proceso antes por alguna razón.
+- Se denomina **recorrer (o _iterar_) el iterable** al proceso que consiste en
+  visitar los elementos de un iterable, de uno en uno, una sola vez cada uno,
+  hasta que se hayan visitado todos o se decida detener el proceso antes por
+  alguna razón.
+
+- Se denomina **esquema de recorrido** al algoritmo usado para recorrer un
+  iterable.
 
 - Por ejemplo, las listas nos permiten acceder a sus elementos de uno en uno
   (_visitarlos_) usando la _indexación_, y para _recorrer_ toda la lista
