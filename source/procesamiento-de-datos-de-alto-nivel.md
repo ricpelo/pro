@@ -517,6 +517,8 @@ Los _hash_ **permiten el acceso _directo_ a un dato** dentro de una colección.
 
     (Hay excepciones de iteradores infinitos que veremos luego.)
 
+---
+
 - Además, **los iteradores son iterables que actúan como sus propios
   iteradores**:
 
