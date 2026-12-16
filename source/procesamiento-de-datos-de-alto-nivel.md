@@ -1109,8 +1109,10 @@ True
   ```python
   >>> def aplica5(f):
   ...     return f(5)
+  ...
   >>> def cuadrado(x):
   ...     return x ** 2
+  ...
   >>> cubo = lambda x: x ** 3
   >>> aplica5(cuadrado)
   25
@@ -1152,12 +1154,15 @@ True
   >>> def suma_o_resta(s):
   ...    def sumar(x, y):
   ...        return x + y
+  ...
   ...    def restar(x, y):
   ...        return x - y
+  ...
   ...    if s == 'suma':
   ...        return sumar
   ...    else:
   ...        return restar
+  ...
   >>> suma_o_resta('suma')
   <function <lambda>.<locals>.sumar at 0x7f3ab30de200>
   >>> suma = suma_o_resta('suma')
@@ -1198,7 +1203,7 @@ True
           suma += i
       return suma
 
-  def suma_enteros(a, b):
+  def suma_cubos(a, b):
       """Suma los cubos de los enteros comprendidos entre a y b."""
       suma = 0
       for i in range(a, b + 1):
@@ -1211,7 +1216,7 @@ True
 
   - El _nombre_ de la función.
 
-  - La función que se aplica a !PYTHON(a) para calcular cada _término_ de la
+  - La función que se aplica a !PYTHON(i) para calcular cada _término_ de la
     suma.
 
 ---
@@ -1265,6 +1270,7 @@ True
   ```python
   def suma_enteros(a, b):
       return suma(lambda x: x, a, b)
+
   def suma_cubos(a, b):
       return suma(lambda x: x * x * x, a, b)  # o suma(cubo, a, b)
   ```
@@ -1325,13 +1331,13 @@ m2 -> m3 [arrowhead = open, color = teal, minlen = 2]
       return res
   ```
 
-- ¿Y elevar a la cuarta potencia?
+- ¿Y calcular la mitad?
 
   ```python
   def elevar_cuarta(l):
       res = []
       for e in l:
-          res.append(e ** 4)
+          res.append(e // 2)
       return res
   ```
 
